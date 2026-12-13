@@ -103,6 +103,11 @@ const FILTER_STATUS = process.env.FILTER_STATUS !== "0";
 
 const app = express();
 
+// Serve the existing dashboard at the Heroku app root.
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
 app.use(express.json({ limit: "100kb" }));
 
 app.use((req, res, next) => {
