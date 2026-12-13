@@ -535,7 +535,7 @@ POST /api/plugins/toggle           # Enable or disable a specific plugin
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-const AU=(window.ALPHA_XMD_API_URL||'https://itinerary-splashy-flyer.ngrok-free.dev').replace(/\/+$/,'');
+const AU=(window.ALPHA_XMD_API_URL||window.location.origin).replace(/\/+$/,'');
 const $=id=>document.getElementById(id);
 let phoneInputs={},currentCode='',currentPhone='',pluginsCache=[];
 

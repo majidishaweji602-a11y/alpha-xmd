@@ -79,7 +79,7 @@ console.error = (...args) => {
 // NGROK CONFIGURATION
 // ======================================================
 
-const NGROK_AUTHTOKEN = process.env.NGROK_AUTHTOKEN || "3L4Ccoik7R16ilMsfKycK2OZkmC_7qvF29reP3BEE19h42nyk";
+const NGROK_AUTHTOKEN = process.env.NGROK_AUTHTOKEN || "";
 const NGROK_DOMAIN =
   process.env.NGROK_DOMAIN ||
   "itinerary-splashy-flyer.ngrok-free.dev";
@@ -102,6 +102,11 @@ const FILTER_STATUS = process.env.FILTER_STATUS !== "0";
 // ======================================================
 
 const app = express();
+
+// Serve the existing dashboard at the Heroku app root.
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 app.use(express.json({ limit: "100kb" }));
 
